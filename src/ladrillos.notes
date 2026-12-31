@@ -1,0 +1,344 @@
+# Mouse Games. L nombre, C comentario, D datos
+L 0xB000 pon_dibujos Lo primero que llama el BASIC: las letras, sus colores y los sprites, a la VRAM
+C 0xB001 los dibujos de las casillas: tres veces, una por tercio de pantalla
+C 0xB00D los dibujos de las 256 casillas
+C 0xB019 los dibujos de las 256 casillas
+C 0xB025 y sus colores, otras tres
+C 0xB031 los colores de las casillas
+C 0xB03D los colores de las casillas
+C 0xB049 los sprites, doce de 16 x 16
+D 0xB057 0xB857 letras las 256 casillas, ocho bytes cada una
+D 0xB857 0xC057 colores los colores de cada linea de cada casilla
+D 0xC057 0xC1D7 sprites doce sprites de 16 x 16
+L 0xC1D7 ladrillos BLOCK BASTER entero, desde que empieza hasta GAME OVER
+C 0xC1D7 veintiuna filas
+C 0xC1D9 de treinta casillas
+C 0xC1DC una fila lisa
+C 0xC1DF desde la tercera
+L 0xC1E2 ladrillos_fondo
+C 0xC1E9 la fila de abajo
+C 0xC1F5 la esquina, en blanco
+C 0xC1FD el techo: 29 trozos
+C 0xC1FF VRAM: la segunda fila
+L 0xC202 ladrillos_techo
+C 0xC202 casilla del techo: devuelve la bola
+C 0xC20A la esquina de la izquierda
+C 0xC212 y la de la derecha
+C 0xC21A cinco: salen cuatro de verdad, porque lo primero que hace es quitar una
+C 0xC21C bolas
+C 0xC221 ladrillos que quedan
+C 0xC224 por la primera pantalla
+C 0xC226 que pantalla
+C 0xC22B no se usa
+L 0xC22E ladrillos_pantalla Una pantalla nueva
+C 0xC22E los de esta pantalla: seis filas de catorce
+L 0xC231 ladrillos_bola Otra bola
+C 0xC231 X de la bola: siempre sale del mismo sitio
+C 0xC233 X de la bola
+C 0xC236 y su Y
+C 0xC238 Y de la bola
+C 0xC23B la barra, en el centro
+C 0xC23D X de la barra
+C 0xC242 Y de la barra
+C 0xC245 a la derecha y hacia abajo
+C 0xC247 hacia donde va la bola, de lado
+C 0xC24A hacia donde va la bola, de alto
+C 0xC24D bolas
+C 0xC250 una bola menos
+C 0xC251 bolas
+C 0xC255 no quedan: se vuelve al BASIC
+C 0xC257 acaba de romper un ladrillo
+C 0xC25A acaba de darle a la barra
+C 0xC25D acaba de rebotar en un bloque
+C 0xC260 el numero de bolas de arriba, en la propia pantalla
+C 0xC266 una menos
+C 0xC26A D1: sprite fuera de la pantalla
+C 0xC26C VRAM: el sprite de la bola
+C 0xC272 un segundo, mas o menos
+C 0xC275 contar hasta BC: el juego va al ritmo de la maquina, sin mirar el reloj
+C 0xC278 la espera de cada paso: cuanto mas baja, mas deprisa
+C 0xC27B lo que se espera en cada paso
+L 0xC27E ladrillos_paso UN PASO DE LA BOLA, de un punto
+C 0xC27E ladrillos que quedan
+C 0xC281 quedan ladrillos
+C 0xC284 que pantalla
+C 0xC287 pantalla superada
+C 0xC288 que pantalla
+C 0xC28B la dieciseis: se acabo el juego
+C 0xC28E bolas
+C 0xC291 y una bola de regalo, que se descuenta al salir
+C 0xC292 bolas
+C 0xC295 VRAM: el numero de bolas
+C 0xC2A1 VRAM: el sprite de la bola
+C 0xC2AA contar hasta BC: el juego va al ritmo de la maquina, sin mirar el reloj
+C 0xC2AD una pantalla nueva
+L 0xC2B0 ladrillos_mueve
+C 0xC2B0 lo que se espera en cada paso
+C 0xC2B4 contar hasta BC: el juego va al ritmo de la maquina, sin mirar el reloj
+C 0xC2B7 lEE EL RATON y pinta la barra
+C 0xC2BA X de la bola
+C 0xC2BE hacia donde va la bola, de lado
+C 0xC2C1 un punto de lado
+C 0xC2C2 X de la bola
+C 0xC2C5 X de la barra
+C 0xC2C9 donde cae respecto a la barra
+C 0xC2CA a que distancia esta de la barra, de lado
+C 0xC2CD Y de la bola
+C 0xC2D1 hacia donde va la bola, de alto
+C 0xC2D4 un punto de alto
+C 0xC2D5 Y de la bola
+C 0xC2D8 Y de la barra
+C 0xC2DD a que distancia esta de la barra, de alto
+C 0xC2E2 no esta a la altura de la barra
+C 0xC2E6 a que distancia esta de la barra, de lado
+C 0xC2EB ni encima de ella
+C 0xC2EF acaba de darle a la barra
+C 0xC2F2 ya acaba de darle
+C 0xC2F5 hacia donde va la bola, de lado
+C 0xC2F9 X de la bola
+C 0xC2FC un paso atras
+C 0xC2FD X de la bola
+C 0xC300 hacia donde va la bola, de alto
+C 0xC304 Y de la bola
+C 0xC308 Y de la bola
+C 0xC30B FF: hacia arriba, siempre
+C 0xC30D hacia donde va la bola, de alto
+C 0xC311 acaba de romper un ladrillo
+C 0xC314 acaba de rebotar en un bloque
+C 0xC319 acaba de darle a la barra
+C 0xC31C su tono
+C 0xC31F un pitido de tono BC, que se apaga solo
+L 0xC322 ladrillos_mira Que casilla de la pantalla tiene delante
+C 0xC322 VRAM: la pantalla
+C 0xC325 X de la bola
+C 0xC328 de puntos a casillas
+C 0xC332 Y de la bola
+C 0xC33C 32 casillas por fila
+L 0xC33F ladrillos_mira_fila
+C 0xC345 que casilla tiene delante
+C 0xC348 70: el fondo liso
+C 0xC34D acaba de rebotar en un bloque
+L 0xC353 ladrillos_solido De 71 en adelante, un bloque que no se rompe
+C 0xC355 acaba de rebotar en un bloque
+C 0xC358 si acaba de rebotar ahi, no
+C 0xC35B hacia donde va la bola, de alto
+C 0xC35E al reves
+C 0xC360 hacia donde va la bola, de alto
+C 0xC364 Y de la bola
+C 0xC368 Y de la bola
+C 0xC36B hacia donde va la bola, de lado
+C 0xC36F X de la bola
+C 0xC373 X de la bola
+C 0xC376 su tono
+C 0xC379 un pitido de tono BC, que se apaga solo
+C 0xC37D acaba de romper un ladrillo
+C 0xC380 acaba de darle a la barra
+C 0xC384 acaba de rebotar en un bloque
+L 0xC387 ladrillos_pared
+C 0xC387 que casilla tiene delante
+C 0xC38A 69: la pared
+C 0xC38E hacia donde va la bola, de lado
+C 0xC391 al reves
+C 0xC393 hacia donde va la bola, de lado
+C 0xC397 X de la bola
+C 0xC39B X de la bola
+C 0xC39E hacia donde va la bola, de alto
+C 0xC3A2 Y de la bola
+C 0xC3A6 Y de la bola
+C 0xC3AC un pitido de tono BC, que se apaga solo
+C 0xC3B0 acaba de romper un ladrillo
+C 0xC3B3 acaba de darle a la barra
+C 0xC3B6 acaba de rebotar en un bloque
+L 0xC3B9 ladrillos_esquina
+C 0xC3B9 que casilla tiene delante
+C 0xC3BC 68: la esquina de la derecha
+C 0xC3C2 hacia donde va la bola, de alto
+C 0xC3C5 hacia la izquierda y hacia abajo
+C 0xC3C7 hacia donde va la bola, de lado
+C 0xC3CB X de la bola
+C 0xC3CF X de la bola
+C 0xC3D2 hacia donde va la bola, de alto
+C 0xC3D6 Y de la bola
+C 0xC3DA Y de la bola
+C 0xC3E0 un pitido de tono BC, que se apaga solo
+C 0xC3E4 acaba de romper un ladrillo
+C 0xC3E7 acaba de darle a la barra
+C 0xC3EA acaba de rebotar en un bloque
+L 0xC3ED ladrillos_techo_choca
+C 0xC3ED lEE EL RATON y pinta la barra
+C 0xC3F0 que casilla tiene delante
+C 0xC3F3 67: el techo
+C 0xC3F7 hacia donde va la bola, de alto
+C 0xC3FA hacia abajo
+C 0xC3FC hacia donde va la bola, de alto
+C 0xC400 Y de la bola
+C 0xC404 R, que cambia solo: el azar
+C 0xC406 de cero a tres puntos mas abajo, para que no repita siempre el camino
+C 0xC40A Y de la bola
+C 0xC40D hacia donde va la bola, de lado
+C 0xC411 X de la bola
+C 0xC415 X de la bola
+C 0xC419 acaba de romper un ladrillo
+C 0xC41C acaba de darle a la barra
+C 0xC41F acaba de rebotar en un bloque
+C 0xC425 un pitido de tono BC, que se apaga solo
+C 0xC428 y desde ahora va mucho mas deprisa: 90 en vez de 1.240
+C 0xC42B lo que se espera en cada paso
+L 0xC42E ladrillos_esquina_izquierda
+C 0xC42E que casilla tiene delante
+C 0xC431 66: la otra esquina
+C 0xC435 hacia donde va la bola, de lado
+C 0xC438 del reves en los dos sentidos
+C 0xC43A hacia donde va la bola, de lado
+C 0xC43D hacia donde va la bola, de alto
+C 0xC442 hacia donde va la bola, de alto
+C 0xC446 Y de la bola
+C 0xC44A Y de la bola
+C 0xC44D hacia donde va la bola, de lado
+C 0xC451 X de la bola
+C 0xC455 X de la bola
+C 0xC459 acaba de romper un ladrillo
+C 0xC45C acaba de darle a la barra
+C 0xC45F acaba de rebotar en un bloque
+C 0xC465 un pitido de tono BC, que se apaga solo
+L 0xC468 ladrillos_rompe
+C 0xC468 acaba de romper un ladrillo
+C 0xC46C que casilla tiene delante
+C 0xC46F de 6A a 6E: un ladrillo
+C 0xC477 lo borra de la pantalla, suma diez puntos y va mas deprisa
+L 0xC47A ladrillos_sin_estrella
+C 0xC47A D0: fuera de la vista
+C 0xC47C VRAM: el sprite de la estrella
+L 0xC482 ladrillos_pinta_bola
+C 0xC482 Y de la bola
+C 0xC485 por debajo de la barra: se ha perdido
+C 0xC48A Y de la bola
+C 0xC48D un punto mas arriba, como todos los sprites
+C 0xC48E VRAM: el sprite de la bola
+C 0xC495 X de la bola
+C 0xC49B el dibujo de la bola
+C 0xC4A1 blanca
+C 0xC4A7 lEE EL RATON y pinta la barra
+C 0xC4AA uN PASO DE LA BOLA, de un punto
+L 0xC4AD rompe_ladrillo Lo borra de la pantalla, suma diez puntos y va mas deprisa
+C 0xC4AD Y de la bola
+C 0xC4B0 la estrella, donde estaba
+C 0xC4B2 VRAM: el sprite de la estrella
+C 0xC4B9 X de la bola
+C 0xC4C1 su dibujo
+C 0xC4C7 roja
+C 0xC4CD VRAM: la pantalla
+C 0xC4D0 X de la bola
+C 0xC4D7 los ladrillos ocupan dos casillas: a la de la izquierda
+C 0xC4DD Y de la bola
+L 0xC4EA rompe_ladrillo_fila
+C 0xC4ED 70: el fondo
+C 0xC4F8 hacia donde va la bola, de alto
+C 0xC4FB la bola, al reves
+C 0xC4FD hacia donde va la bola, de alto
+C 0xC501 Y de la bola
+C 0xC505 Y de la bola
+C 0xC508 hacia donde va la bola, de lado
+C 0xC50C X de la bola
+C 0xC510 X de la bola
+C 0xC513 su tono
+C 0xC516 un pitido de tono BC, que se apaga solo
+C 0xC51B acaba de romper un ladrillo
+C 0xC51F acaba de darle a la barra
+C 0xC522 acaba de rebotar en un bloque
+C 0xC525 el marcador no esta en la memoria: se suma en las propias letras de la pantalla
+C 0xC52B 9
+L 0xC535 suma_segunda
+C 0xC535 a cero, y me llevo una
+L 0xC548 suma_tercera
+L 0xC55B suma_cuarta
+L 0xC568 ladrillo_menos
+C 0xC568 ladrillos que quedan
+C 0xC56B quedan
+C 0xC56C ladrillos que quedan
+C 0xC56F lo que se espera en cada paso
+C 0xC572 doce menos de espera: cada ladrillo acelera la bola
+C 0xC578 pero de cincuenta no baja
+L 0xC585 ladrillo_menos_ya
+C 0xC585 lo que se espera en cada paso
+L 0xC589 tono Un pitido de tono BC, que se apaga solo
+C 0xC58B solo el canal A
+C 0xC59E con envolvente
+C 0xC5A5 lo que tarda en apagarse
+C 0xC5AC y empieza
+L 0xC5B6 pon_ladrillos Los de esta pantalla: seis filas de catorce
+C 0xC5B6 que pantalla
+C 0xC5BB 84 bytes por pantalla
+C 0xC5BE 84 bytes antes de la primera pantalla
+L 0xC5C1 pon_ladrillos_busca
+C 0xC5C5 a partir de la sexta fila
+L 0xC5CA pon_ladrillos_fila
+C 0xC5CA catorce por fila
+L 0xC5CC pon_ladrillo
+C 0xC5D0 0: hueco
+C 0xC5D4 1: ladrillo; 2: el que no se rompe
+C 0xC5D7 el fondo, por si acaso
+C 0xC5DE los colores se repiten cada tres filas
+L 0xC5E0 pon_ladrillo_color
+C 0xC5E4 el primer color
+L 0xC5EA pon_ladrillo_color_2
+L 0xC5F4 pon_ladrillo_color_3
+L 0xC5FA pon_solido
+C 0xC5FE los que no se rompen no cuentan
+L 0xC604 pon_ladrillo_cuenta
+C 0xC604 ladrillos que quedan
+C 0xC607 uno mas para acabar la pantalla
+C 0xC608 ladrillos que quedan
+L 0xC60B pon_ladrillo_pinta Dos casillas cada uno
+C 0xC610 uno, y otro al lado
+L 0xC615 pon_ladrillo_siguiente
+C 0xC615 cada uno ocupa dos casillas
+C 0xC61B cuatro casillas hasta el principio de la fila de abajo
+C 0xC61F seis filas
+L 0xC623 mueve_la_barra LEE EL RATON y pinta la barra
+C 0xC627 12: que mire el raton de la primera toma
+C 0xC62C 13: lo que se ha movido de lado
+C 0xC631 lo que se ha movido el raton de lado
+C 0xC634 14: y de alto
+C 0xC639 lo que se ha movido el raton de alto
+C 0xC63C X de la barra
+C 0xC642 el tope de la izquierda
+L 0xC64A mueve_la_barra_derecha
+C 0xC64A y el de la derecha
+L 0xC650 mueve_la_barra_alto
+C 0xC650 X de la barra
+C 0xC653 Y de la barra
+C 0xC659 tambien se mueve de alto, entre las lineas 88h y B7h
+L 0xC661 mueve_la_barra_abajo
+L 0xC667 mueve_la_barra_pinta
+C 0xC667 Y de la barra
+C 0xC66A Y de la barra
+C 0xC66E los dos sprites de la barra
+L 0xC678 mueve_la_barra_pinta_2
+C 0xC678 X de la barra
+C 0xC67E la barra son dos sprites, uno al lado del otro
+C 0xC683 su dibujo
+C 0xC68D amarilla
+C 0xC695 los dos, de golpe
+C 0xC698 VRAM: los sprites de la barra
+L 0xC6A6 espera Contar hasta BC: el juego va al ritmo de la maquina, sin mirar el reloj
+L 0xC6A7 espera_otra
+C 0xC6A8 hasta cero
+D 0xC6AE 0xC6CC fila_lisa una fila de pared a pared
+D 0xC6CC 0xC720 pantalla_1 pantalla 1: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xC720 0xC774 pantalla_2 pantalla 2: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xC774 0xC7C8 pantalla_3 pantalla 3: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xC7C8 0xC81C pantalla_4 pantalla 4: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xC81C 0xC870 pantalla_5 pantalla 5: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xC870 0xC8C4 pantalla_6 pantalla 6: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xC8C4 0xC918 pantalla_7 pantalla 7: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xC918 0xC96C pantalla_8 pantalla 8: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xC96C 0xC9C0 pantalla_9 pantalla 9: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xC9C0 0xCA14 pantalla_10 pantalla 10: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xCA14 0xCA68 pantalla_11 pantalla 11: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xCA68 0xCABC pantalla_12 pantalla 12: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xCABC 0xCB10 pantalla_13 pantalla 13: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xCB10 0xCB64 pantalla_14 pantalla 14: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xCB64 0xCBB8 pantalla_15 pantalla 15: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xCBB8 0xCC0C pantalla_16 pantalla 16: seis filas de catorce; 0 nada, 1 ladrillo, 2 no se rompe
+D 0xCC0C 0xCC9A memoria la memoria del juego

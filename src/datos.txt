@@ -1,0 +1,13 @@
+# sector+byte, bytes, que clase de cosa y que es. Lo hace y lo comprueba tools/plano.py
+000+000     512  sistema   el arranque del disco
+001+000    1536  sistema   que grupos ocupa cada fichero
+004+000    1536  sistema   la copia de lo mismo
+007+000    3584  sistema   el directorio
+00E+000    7339  basic     src/mousegam.bas
+01C+0AB     853  restos    de algo anterior: nada lo lee
+01E+000       7  cabecera  BSAVE: donde se carga
+01E+007    7322  programa  src/ladrillos.asm, se ejecuta en B000
+02C+0A1     863  restos    de algo anterior: nada lo lee
+02E+000      25  basic     src/autoexec.bas
+02E+019     487  restos    de algo anterior: nada lo lee
+02F+000  713216  relleno   00
